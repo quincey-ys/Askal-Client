@@ -18,8 +18,8 @@ std::string make_id(Category category, std::string_view name) {
 void add_group(ModuleRegistry& registry, Category category,
                std::initializer_list<std::string_view> names) {
     for (const auto name : names) {
-        const auto implementation = category == Category::gui
-            ? Implementation::planned_ui : Implementation::catalog_only;
+        const auto implementation = name == "Offhand" ? Implementation::unsupported
+            : category == Category::gui ? Implementation::planned_ui : Implementation::catalog_only;
         (void)registry.add({make_id(category, name), std::string(name), category, implementation});
     }
 }
@@ -34,6 +34,7 @@ ModuleRegistry make_default_registry() {
     });
     add_group(registry, Category::visual, {
         "BlockOutline", "Breadcrumbs", "CameraNoClip", "ChestVisuals", "CustomSky",
+        "Coordinates", "FPS", "Ping", "PotionEffects", "Scoreboard", "TimeDisplay",
         "DVDLogo", "ESP", "EntityDespawner", "Freelook", "Fullbright", "NameTags",
         "NoHurtcam", "NoRender", "Swing", "TimeChanger", "Tracer", "TrueSight",
         "ViewModel", "Waypoints", "Zoom"
@@ -61,6 +62,7 @@ ModuleRegistry make_default_registry() {
     });
     add_group(registry, Category::gui, {
         "ArmorHud", "Arraylist", "ClickGui", "Compass", "HUD", "HudEditor",
+        "Keystrokes", "CPS", "Durability", "ChatTimestamps", "SessionInfo", "WeatherDisplay",
         "InventoryViewer", "Keystrokes", "Radar", "TabGui", "Watermark"
     });
     return registry;
