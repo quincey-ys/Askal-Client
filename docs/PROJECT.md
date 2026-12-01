@@ -4,11 +4,13 @@ A Windows Bedrock Edition utility add-on built on the supported Minecraft Script
 
 ## Target
 
-- Bedrock stable baseline: 26.60, with compatible Windows hotfixes.
-- Minimum engine version: 1.26.60.
-- Stable Script API: `@minecraft/server` 2.11.0.
+- Windows target: Bedrock 26.63 hotfix (official Windows/Servers/PlayStation 5 hotfix published November 11, 2026).
+- Compatibility floor: Bedrock 26.60 / engine version 1.26.60.
+- Stable Script API: `@minecraft/server` 2.11.0, released with Bedrock 26.60.
 - UI API: `@minecraft/server-ui` 2.0.0.
 - Delivery: importable Behavior Pack (`.mcpack`), not an injected DLL or external process.
+
+The pack manifest uses the 26.60 compatibility floor so it can load on the 26.63 Windows hotfix without depending on preview-only APIs.
 
 ## Current modules
 
