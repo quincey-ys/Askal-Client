@@ -234,7 +234,7 @@ LRESULT CALLBACK window_proc(HWND window, UINT message, WPARAM wparam, LPARAM lp
         if (g_drag_panel >= 0 && (wparam & MK_LBUTTON) != 0) {
             auto& position = g_panel_positions[static_cast<std::size_t>(g_drag_panel)];
             position.x = GET_X_LPARAM(lparam) - g_drag_offset.x;
-            position.y = std::max(8, GET_Y_LPARAM(lparam) - g_drag_offset.y);
+            position.y = std::max(8, static_cast<int>(GET_Y_LPARAM(lparam) - g_drag_offset.y));
             InvalidateRect(window, nullptr, FALSE);
         }
         return 0;
