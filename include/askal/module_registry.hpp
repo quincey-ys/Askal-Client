@@ -9,7 +9,7 @@
 namespace askal {
 
 enum class Category { combat, visual, movement, player, world, misc, gui };
-enum class Implementation { catalog_only, planned_ui, diagnostics };
+enum class Implementation { catalog_only, planned_ui, diagnostics, unsupported };
 
 struct ModuleDefinition {
     std::string id;
