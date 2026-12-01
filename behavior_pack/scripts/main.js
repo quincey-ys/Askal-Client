@@ -6,14 +6,9 @@
 
 import { EntityComponentTypes, EquipmentSlot, system, world } from "@minecraft/server";
 import { ActionFormData } from "@minecraft/server-ui";
+import { directionFromYaw, isUtilityOffhandItem } from "./utils.js";
 
 const PREFIX = "§8[§bAskal§8]§r ";
-const UTILITY_OFFHAND_ITEMS = new Set([
-  "minecraft:torch",
-  "minecraft:map",
-  "minecraft:clock"
-]);
-
 const playerSettings = new Map();
 
 function settingsFor(player) {
@@ -29,12 +24,6 @@ function notify(player, message) {
   player.sendMessage(PREFIX + message);
 }
 
-function directionFromYaw(yaw) {
-  const normalized = ((yaw % 360) + 360) % 360;
-  const directions = ["S", "SW", "W", "NW", "N", "NE", "E", "SE"];
-  return directions[Math.round(normalized / 45) % 8];
-}
-
 function swapUtilityOffhand(player) {
   try {
     const equipment = player.getComponent(EntityComponentTypes.Equippable);
@@ -44,7 +33,7 @@ function swapUtilityOffhand(player) {
     }
 
     const mainHandItem = equipment.getEquipment(EquipmentSlot.Mainhand);
-    if (!mainHandItem || !UTILITY_OFFHAND_ITEMS.has(mainHandItem.typeId)) {
+    if (!mainHandItem || !isUtilityOffhandItem(mainHandItem.typeId)) {
       notify(player, "Hold a torch, map, or clock to use this utility swap.");
       return;
     }
