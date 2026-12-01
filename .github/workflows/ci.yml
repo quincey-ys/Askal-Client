@@ -1,0 +1,34 @@
+name: Validate and package Bedrock add-on
+
+on:
+  push:
+    branches: [main, bedrock-addon-foundation]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  validate-and-package:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v6
+      - name: Set up Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          package-manager-cache: false
+      - name: Run unit and manifest checks
+        run: npm test
+      - name: Build importable mcpack
+        run: npm run package
+      - name: Upload mcpack artifact
+        uses: actions/upload-artifact@v6
+        with:
+          name: Askal-Client-mcpack
+          path: dist/Askal-Client.mcpack
+          if-no-files-found: error
+          retention-days: 14
