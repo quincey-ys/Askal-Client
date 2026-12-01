@@ -21,3 +21,14 @@ jobs:
         run: cmake --build build --config Release
       - name: Test
         run: ctest --test-dir build -C Release --output-on-failure
+
+      - name: Upload Windows preview
+        if: runner.os == 'Windows'
+        uses: actions/upload-artifact@v4
+        with:
+          name: Askal-Client-Windows-Preview
+          path: |
+            build/Release/askal_gui.exe
+            build/Release/askal.exe
+          if-no-files-found: error
+          retention-days: 14
