@@ -8,6 +8,7 @@ add_library(askal_core
     src/module_catalog.cpp
     src/config_store.cpp
     src/bedrock_version.cpp
+    src/pack_installer.cpp
 )
 target_include_directories(askal_core PUBLIC include)
 target_compile_features(askal_core PUBLIC cxx_std_20)
@@ -31,4 +32,5 @@ if(WIN32)
     add_executable(askal_gui WIN32 src/win32_gui.cpp)
     target_link_libraries(askal_gui PRIVATE askal_core user32 gdi32)
     target_compile_definitions(askal_gui PRIVATE UNICODE _UNICODE)
+    target_link_libraries(askal PRIVATE shell32)
 endif()
