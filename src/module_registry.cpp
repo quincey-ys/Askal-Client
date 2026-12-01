@@ -74,6 +74,7 @@ std::string_view implementation_name(Implementation implementation) noexcept {
     case Implementation::catalog_only: return "catalog-only";
     case Implementation::planned_ui: return "planned-ui";
     case Implementation::diagnostics: return "diagnostics";
+    case Implementation::unsupported: return "unsupported";
     }
     return "unknown";
 }
