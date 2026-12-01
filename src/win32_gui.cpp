@@ -1,7 +1,5 @@
 // C++, file: win32_gui.cpp, runtime: Windows 10/11, target: native Win32 overlay preview.
 #define NOMINMAX
-#define UNICODE
-#define _UNICODE
 #include <windows.h>
 #include <windowsx.h>
 
