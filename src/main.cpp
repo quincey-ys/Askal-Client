@@ -1,6 +1,7 @@
 #include "askal/bedrock_version.hpp"
 #include "askal/catalog.hpp"
 #include "askal/config_store.hpp"
+#include "askal/pack_installer.hpp"
 #include <filesystem>
 #include <iostream>
 #include <string>
@@ -10,11 +11,19 @@ void print_usage() {
     std::cout << "Askal Client core scaffold\n"
               << "Usage: askal [--list] [--version BEDROCK_VERSION] [--enable MODULE_ID]\n"
               << "             [--disable MODULE_ID] [--bind MODULE_ID KEY_CODE]\n"
-              << "             [--config PATH]\n";
+              << "             [--install-pack FILE.mcpack] [--config PATH]\n";
 }
 }
 int main(int argc, char** argv) {
     auto registry = askal::make_default_registry();
+    for (int i = 1; i + 1 < argc; ++i) {
+        if (std::string(argv[i]) == "--install-pack") {
+            const auto result = askal::open_mcpack_importer(argv[i + 1]);
+            if (!result) { std::cerr << result.error << std::endl; return 2; }
+            std::cout << "Opened Minecraft .mcpack importer. Complete the import in Minecraft." << std::endl;
+            return 0;
+        }
+    }
     std::filesystem::path config_path = "askal-config.json";
     bool list_modules = false;
 
