@@ -25,11 +25,14 @@ int main() {
     assert(!registry.set_keybind("gui.clickgui", -1));
     assert(registry.set_keybind("gui.clickgui", 45));
 
-    const auto parsed = askal::BedrockVersion::parse("1.21.130-preview.2");
+    const auto current = askal::BedrockVersion::parse(askal::k_target_bedrock_release);
+    assert(current.has_value());
+    assert(current->to_string() == "26.63");
+    const auto parsed = askal::BedrockVersion::parse("26.63.1-preview.2");
     assert(parsed.has_value());
-    assert(parsed->to_string() == "1.21.130-preview.2");
-    assert(!askal::BedrockVersion::parse("1.21"));
-    assert(!askal::BedrockVersion::parse("1.x.130"));
+    assert(parsed->to_string() == "26.63.1-preview.2");
+    assert(!askal::BedrockVersion::parse("26."));
+    assert(!askal::BedrockVersion::parse("26.x.63"));
 
     const auto path = std::filesystem::temp_directory_path() / "askal-core-test.json";
     assert(askal::ConfigStore::save(path, registry));
