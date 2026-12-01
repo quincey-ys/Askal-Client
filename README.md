@@ -7,7 +7,8 @@ A version-aware Minecraft Bedrock companion/client framework, starting with a C+
 - 122 reference modules registered across Combat, Visual, Movement, Player, World, Misc, and Gui.
 - Stable module IDs, toggle state, keybind storage, and enable/disable lifecycle hooks.
 - JSON configuration persistence (`askal-config.json`).
-- Bedrock `major.minor.patch` version parsing, including preview suffixes.
+- Bedrock `major.minor` / `major.minor.patch` version parsing, including preview suffixes.
+- Baseline release line: `26.63` (stable release notes checked 1 December 2026).
 - Native Win32 seven-panel ClickGUI preview: draggable category panels, module toggles, expandable keybind rows, and translucent dark styling.
 - CMake build, focused core tests, and Windows/Linux GitHub Actions CI.
 
@@ -27,7 +28,7 @@ On Windows, the build also produces `askal_gui.exe`, the desktop ClickGUI previe
 
 ```text
 askal --list
-askal --version 1.21.130
+askal --version 26.63
 askal --enable gui.clickgui --config askal-config.json
 askal --bind gui.clickgui 45
 ```
