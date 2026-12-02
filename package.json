@@ -1,0 +1,13 @@
+{
+  "name": "askal-client-bedrock-addon",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "test": "node --test && node tools/validate.mjs",
+    "package": "python3 tools/package.py"
+  }
+}
