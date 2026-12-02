@@ -6,7 +6,7 @@
 
 import test from "node:test";
 import assert from "node:assert/strict";
-import { directionFromYaw, isUtilityOffhandItem } from "../behavior_pack/scripts/utils.js";
+import { directionFromYaw, isUtilityOffhandItem, readBooleanPreference } from "../behavior_pack/scripts/utils.js";
 
 test("directionFromYaw maps the eight compass sectors", () => {
   assert.equal(directionFromYaw(0), "S");
@@ -32,4 +32,12 @@ test("utility offhand allowlist accepts only torch, map, and clock", () => {
   assert.equal(isUtilityOffhandItem("minecraft:clock"), true);
   assert.equal(isUtilityOffhandItem("minecraft:diamond_sword"), false);
   assert.equal(isUtilityOffhandItem("minecraft:shield"), false);
+});
+
+test("readBooleanPreference accepts only an explicit true value", () => {
+  assert.equal(readBooleanPreference(true), true);
+  assert.equal(readBooleanPreference(false), false);
+  assert.equal(readBooleanPreference(undefined), false);
+  assert.equal(readBooleanPreference("true"), false);
+  assert.equal(readBooleanPreference(1), false);
 });
