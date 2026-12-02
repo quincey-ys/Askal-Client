@@ -20,3 +20,7 @@ export function directionFromYaw(yaw) {
 export function isUtilityOffhandItem(typeId) {
   return UTILITY_OFFHAND_ITEMS.has(typeId);
 }
+
+export function readBooleanPreference(value) {
+  return value === true;
+}
