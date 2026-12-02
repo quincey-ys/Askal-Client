@@ -6,7 +6,7 @@
 
 import test from "node:test";
 import assert from "node:assert/strict";
-import { directionFromYaw, isUtilityOffhandItem, readBooleanPreference } from "../behavior_pack/scripts/utils.js";
+import { directionFromYaw, formatHudText, isUtilityOffhandItem, readBooleanPreference } from "../behavior_pack/scripts/utils.js";
 
 test("directionFromYaw maps the eight compass sectors", () => {
   assert.equal(directionFromYaw(0), "S");
@@ -40,4 +40,20 @@ test("readBooleanPreference accepts only an explicit true value", () => {
   assert.equal(readBooleanPreference(undefined), false);
   assert.equal(readBooleanPreference("true"), false);
   assert.equal(readBooleanPreference(1), false);
+});
+
+test("formatHudText combines enabled rows and clears when both are disabled", () => {
+  const location = { x: 1.9, y: 64.2, z: -3.1 };
+  assert.equal(
+    formatHudText({ coordinates: true, direction: true }, location, 90),
+    "XYZ 1 64 -4  §7|§r  Facing W"
+  );
+  assert.equal(
+    formatHudText({ coordinates: true, direction: false }, location, 90),
+    "XYZ 1 64 -4"
+  );
+  assert.equal(
+    formatHudText({ coordinates: false, direction: false }, location, 90),
+    ""
+  );
 });
