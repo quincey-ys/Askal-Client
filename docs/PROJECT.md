@@ -56,7 +56,7 @@ The repository intentionally has no npm runtime dependencies. The Minecraft API 
 
 ## Runtime test checklist
 
-The automated checks do not emulate Minecraft. Before calling a release game-tested, import the \`.mcpack\` into the target Bedrock build and verify:
+When both HUD toggles are off, the action bar is cleared instead of leaving stale text. The automated checks do not emulate Minecraft. Before calling a release game-tested, import the \`.mcpack\` into the target Bedrock build and verify:
 
 1. The pack appears in the Behavior Packs list and activates without manifest warnings.
 2. Joining a world displays the load message.
