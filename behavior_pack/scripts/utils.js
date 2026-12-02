@@ -24,3 +24,14 @@ export function isUtilityOffhandItem(typeId) {
 export function readBooleanPreference(value) {
   return value === true;
 }
+
+export function formatHudText(settings, location, yaw) {
+  const parts = [];
+  if (settings.coordinates) {
+    parts.push("XYZ " + Math.floor(location.x) + " " + Math.floor(location.y) + " " + Math.floor(location.z));
+  }
+  if (settings.direction) {
+    parts.push("Facing " + directionFromYaw(yaw));
+  }
+  return parts.join("  §7|§r  ");
+}
