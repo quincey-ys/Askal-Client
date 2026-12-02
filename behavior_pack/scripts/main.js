@@ -6,7 +6,7 @@
 
 import { EntityComponentTypes, EquipmentSlot, system, world } from "@minecraft/server";
 import { ActionFormData } from "@minecraft/server-ui";
-import { directionFromYaw, isUtilityOffhandItem, readBooleanPreference } from "./utils.js";
+import { formatHudText, isUtilityOffhandItem, readBooleanPreference } from "./utils.js";
 
 const PREFIX = "§8[§bAskal§8]§r ";
 const PREFERENCE_KEYS = {
@@ -126,17 +126,8 @@ world.afterEvents.playerSpawn.subscribe((event) => {
 system.runInterval(() => {
   for (const player of world.getPlayers()) {
     const settings = settingsFor(player);
-    if (!settings.coordinates && !settings.direction) continue;
-
-    const parts = [];
-    if (settings.coordinates) {
-      const { x, y, z } = player.location;
-      parts.push("XYZ " + Math.floor(x) + " " + Math.floor(y) + " " + Math.floor(z));
-    }
-    if (settings.direction) {
-      parts.push("Facing " + directionFromYaw(player.getRotation().y));
-    }
-    player.onScreenDisplay.setActionBar(parts.join("  §7|§r  "));
+    const actionBar = formatHudText(settings, player.location, player.getRotation().y);
+    player.onScreenDisplay.setActionBar(actionBar);
   }
 }, 10);
 
