@@ -6,15 +6,27 @@
 
 import { EntityComponentTypes, EquipmentSlot, system, world } from "@minecraft/server";
 import { ActionFormData } from "@minecraft/server-ui";
-import { directionFromYaw, isUtilityOffhandItem } from "./utils.js";
+import { directionFromYaw, isUtilityOffhandItem, readBooleanPreference } from "./utils.js";
 
 const PREFIX = "§8[§bAskal§8]§r ";
+const PREFERENCE_KEYS = {
+  coordinates: "askal:coordinates_hud",
+  direction: "askal:direction_hud"
+};
 const playerSettings = new Map();
 
 function settingsFor(player) {
   let settings = playerSettings.get(player.id);
   if (!settings) {
-    settings = { coordinates: false, direction: false };
+    try {
+      settings = {
+        coordinates: readBooleanPreference(player.getDynamicProperty(PREFERENCE_KEYS.coordinates)),
+        direction: readBooleanPreference(player.getDynamicProperty(PREFERENCE_KEYS.direction))
+      };
+    } catch (error) {
+      settings = { coordinates: false, direction: false };
+      console.warn("[Askal] Could not load player preferences: " + error);
+    }
     playerSettings.set(player.id, settings);
   }
   return settings;
@@ -22,6 +34,17 @@ function settingsFor(player) {
 
 function notify(player, message) {
   player.sendMessage(PREFIX + message);
+}
+
+function toggleHudPreference(player, settings, key, label) {
+  settings[key] = !settings[key];
+  try {
+    player.setDynamicProperty(PREFERENCE_KEYS[key], settings[key]);
+    notify(player, label + " " + (settings[key] ? "enabled" : "disabled") + " and saved.");
+  } catch (error) {
+    notify(player, label + " " + (settings[key] ? "enabled" : "disabled") + " for this session only.");
+    console.warn("[Askal] Could not save " + key + " preference: " + error);
+  }
 }
 
 function swapUtilityOffhand(player) {
@@ -53,7 +76,7 @@ function swapUtilityOffhand(player) {
     notify(player, "Utility offhand swapped.");
   } catch (error) {
     notify(player, "The swap is unavailable in this game state.");
-    console.warn(`[Askal] Offhand swap error: ${error}`);
+    console.warn("[Askal] Offhand swap error: " + error);
   }
 }
 
@@ -62,8 +85,8 @@ function showMenu(player) {
   new ActionFormData()
     .title("ASKAL CLIENT")
     .body("Bedrock utility panel\n\nChoose a module.")
-    .button(`Coordinates HUD: ${settings.coordinates ? "ON" : "OFF"}`)
-    .button(`Direction HUD: ${settings.direction ? "ON" : "OFF"}`)
+    .button("Coordinates HUD: " + (settings.coordinates ? "ON" : "OFF"))
+    .button("Direction HUD: " + (settings.direction ? "ON" : "OFF"))
     .button("Swap utility item with offhand")
     .button("Close")
     .show(player)
@@ -72,12 +95,10 @@ function showMenu(player) {
 
       switch (response.selection) {
         case 0:
-          settings.coordinates = !settings.coordinates;
-          notify(player, `Coordinates HUD ${settings.coordinates ? "enabled" : "disabled"}.`);
+          toggleHudPreference(player, settings, "coordinates", "Coordinates HUD");
           break;
         case 1:
-          settings.direction = !settings.direction;
-          notify(player, `Direction HUD ${settings.direction ? "enabled" : "disabled"}.`);
+          toggleHudPreference(player, settings, "direction", "Direction HUD");
           break;
         case 2:
           swapUtilityOffhand(player);
@@ -87,7 +108,7 @@ function showMenu(player) {
       }
       showMenu(player);
     })
-    .catch((error) => console.warn(`[Askal] Menu error: ${error}`));
+    .catch((error) => console.warn("[Askal] Menu error: " + error));
 }
 
 world.beforeEvents.chatSend.subscribe((event) => {
@@ -110,10 +131,10 @@ system.runInterval(() => {
     const parts = [];
     if (settings.coordinates) {
       const { x, y, z } = player.location;
-      parts.push(`XYZ ${Math.floor(x)} ${Math.floor(y)} ${Math.floor(z)}`);
+      parts.push("XYZ " + Math.floor(x) + " " + Math.floor(y) + " " + Math.floor(z));
     }
     if (settings.direction) {
-      parts.push(`Facing ${directionFromYaw(player.getRotation().y)}`);
+      parts.push("Facing " + directionFromYaw(player.getRotation().y));
     }
     player.onScreenDisplay.setActionBar(parts.join("  §7|§r  "));
   }
